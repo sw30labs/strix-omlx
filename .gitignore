@@ -1,0 +1,16 @@
+# Python virtualenv created by the setup scripts
+.strix-venv/
+
+# Strix scan output / run artifacts (may contain findings — keep local)
+strix_runs/
+
+# Local screenshots
+screenshots/
+
+# Demo target app (local testing only)
+ebanking/
+
+# OS / editor cruft
+.DS_Store
+*.pyc
+__pycache__/
