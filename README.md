@@ -60,6 +60,12 @@ surfacing an unsanitized SQL `UPDATE` (a textbook SQL-injection sink):
 
 ![A Strix agent enumerating the target source in its sandbox and finding an unsanitized SQL query](assets/strix-agent-enumerating-target.png)
 
+That sandbox is a real container — Docker Desktop showing the
+`usestrix/strix-sandbox` image running. Strix spins one up per run, so all
+tooling and exploitation stay isolated from your host:
+
+![Docker Desktop showing the usestrix/strix-sandbox container running](assets/docker-strix-sandbox-container.png)
+
 The OMLX admin dashboard serving `MiniMax-M2.7-ultra-uncensored-heretic-oQ4-MLX`
 to all five agents concurrently — ~89% prompt-cache efficiency and per-request
 token generation, entirely on one Apple-Silicon box:
