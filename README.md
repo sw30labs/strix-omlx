@@ -46,6 +46,31 @@ leave your machine** — no data goes to a hosted API.
 | `setup-strix-sglang-dgx.sh` | SGLang (NVIDIA DGX) | `http://localhost:30000/v1` |
 | `run-strix.sh` | generated launcher (reads `~/.strix/cli-config.json`) | — |
 
+## In action
+
+Strix decomposing a security assessment of the demo e-banking app into five
+specialized agents — SQL injection, IDOR, XSS, CSRF/business-logic, and API
+security — each handed a concrete test plan, all driven by the local model:
+
+![Strix spawning five specialized security agents, each with its own test plan](assets/strix-spawning-agents.png)
+
+One of those agents working inside its isolated Docker sandbox: listing
+`/workspace/ebanking`, reading the intentionally-vulnerable Flask app, and
+surfacing an unsanitized SQL `UPDATE` (a textbook SQL-injection sink):
+
+![A Strix agent enumerating the target source in its sandbox and finding an unsanitized SQL query](assets/strix-agent-enumerating-target.png)
+
+The OMLX admin dashboard serving `MiniMax-M2.7-ultra-uncensored-heretic-oQ4-MLX`
+to all five agents concurrently — ~89% prompt-cache efficiency and per-request
+token generation, entirely on one Apple-Silicon box:
+
+![OMLX admin dashboard serving the abliterated MiniMax model to five parallel Strix agents](assets/omlx-dashboard-parallel-agents.png)
+
+Strix reaches that model through LiteLLM's `openai/` routing — note the active
+model badge, `openai/MiniMax-M2.7-ultra-uncensored-heretic-oQ4-MLX`:
+
+![Strix waiting on five agents running in parallel, showing the openai/ model badge](assets/strix-parallel-agents-waiting.png)
+
 ## Quick start (OMLX)
 
 **Prerequisites:** macOS on Apple Silicon, Python 3.12+, Docker Desktop running
