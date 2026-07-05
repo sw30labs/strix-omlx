@@ -66,6 +66,12 @@ token generation, entirely on one Apple-Silicon box:
 
 ![OMLX admin dashboard serving the abliterated MiniMax model to five parallel Strix agents](assets/omlx-dashboard-parallel-agents.png)
 
+The same run seen from the metal — `macmon` on the Apple M3 Ultra (80-core GPU,
+512 GB unified memory): the model resident in ~245 GB of RAM, the GPU pinned at
+96%, pulling ~132 W. No discrete GPU, no cloud:
+
+![macmon showing an Apple M3 Ultra under inference load: 47.8% of 512GB RAM used, GPU 96%, ~132W GPU power](assets/macmon-m3-ultra-under-load.png)
+
 Strix reaches that model through LiteLLM's `openai/` routing — note the active
 model badge, `openai/MiniMax-M2.7-ultra-uncensored-heretic-oQ4-MLX`:
 
